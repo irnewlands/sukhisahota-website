@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const origin = "https://www.sukhisahota.ca";
+const billCopy = new URL("../client/src/lib/bill-c-39-copy.json", import.meta.url);
 const frenchCopy = new URL("../client/src/lib/french-copy.json", import.meta.url);
 const punjabiCopy = new URL("../client/src/lib/punjabi-copy.json", import.meta.url);
 const chineseCopy = new URL("../client/src/lib/chinese-copy.json", import.meta.url);
@@ -9,12 +10,15 @@ const tagalogCopy = new URL("../client/src/lib/tagalog-copy.json", import.meta.u
 const reflectionTitle = "After the Defeat | Sukhi Sahota's Reflections on the 2026 BC Election";
 const directoryTitle = "Resources for Help | Vancouver Support & Advocacy | Sukhi Sahota";
 
+const billDescription = "Why Sukhi Sahota opposes Bill C-39 and how to defend the right to strike, rigorous environmental review and First Nations rights.";
+
 const pages = {
   "/": ["Sukhi Sahota | Platform, Community & Public Service", "Sukhi Sahota | Programme, engagement communautaire et service public"],
   "/about": ["About"],
   "/autobiography": ["Autobiography", "Autobiographie"],
   "/election-2025": ["Election 2025"],
   "/after-the-election": [reflectionTitle],
+  "/bill-c-39": ["Bill C-39"],
   "/renewal-report": ["Renewal"],
   "/issues": ["Issues"],
   "/get-involved": ["Get Involved"],
@@ -99,8 +103,8 @@ export function localizedPages(outputDir) {
     apply: "build",
     async closeBundle() {
       const template = await readFile(join(outputDir, "index.html"), "utf8");
-      const [french, punjabi, chinese, tagalog] = await Promise.all(
-        [frenchCopy, punjabiCopy, chineseCopy, tagalogCopy].map(async (path) => JSON.parse(await readFile(path, "utf8"))),
+      const [french, punjabi, chinese, tagalog, bill] = await Promise.all(
+        [frenchCopy, punjabiCopy, chineseCopy, tagalogCopy, billCopy].map(async (path) => JSON.parse(await readFile(path, "utf8"))),
       );
       const sitemap = [];
       for (const [route, [english, explicitFrench]] of Object.entries(pages)) {
@@ -115,10 +119,10 @@ export function localizedPages(outputDir) {
         };
         for (const [path, label, lang, description] of [
           [route, english, "en-CA", englishDescription],
-          [localizedPath("/fr"), explicitFrench ?? french[english], "fr-CA", frenchDescription],
-          [localizedPath("/pa"), punjabi[english], "pa-Guru", punjabiDescription],
-          [localizedPath("/zh"), chinese[english], "zh-Hans", chineseDescription],
-          [localizedPath("/tl"), tagalog[english], "tl", tagalogDescription],
+          [localizedPath("/fr"), explicitFrench ?? french[english] ?? bill["fr-CA"][english], "fr-CA", frenchDescription],
+          [localizedPath("/pa"), punjabi[english] ?? bill["pa-Guru"][english], "pa-Guru", punjabiDescription],
+          [localizedPath("/zh"), chinese[english] ?? bill["zh-Hans"][english], "zh-Hans", chineseDescription],
+          [localizedPath("/tl"), tagalog[english] ?? bill.tl[english], "tl", tagalogDescription],
         ]) {
           if (!label) throw new Error(`Missing ${lang} page title for ${route}`);
           const url = origin + path;
@@ -126,7 +130,10 @@ export function localizedPages(outputDir) {
           const title = label.includes(" | ") ? label : `${label} | ${name}`;
           const file = join(outputDir, path === "/" ? "index.html" : `${path.slice(1)}.html`);
           await mkdir(dirname(file), { recursive: true });
-          await writeFile(file, pageHtml(template, { url, alternates, lang, title, description }));
+          const pageDescription = route === "/bill-c-39"
+            ? (bill[lang]?.[billDescription] ?? billDescription)
+            : description;
+          await writeFile(file, pageHtml(template, { url, alternates, lang, title, description: pageDescription }));
           sitemap.push(`  <url><loc>${url}</loc></url>`);
         }
       }

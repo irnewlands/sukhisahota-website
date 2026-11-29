@@ -10,7 +10,8 @@ import { useEffect, useState } from "react";
 import { Mail, Linkedin, Instagram, Facebook, ChevronDown, ArrowRight, Users, Globe, Heart, Shield, Leaf, HandHeart, Chrome as HomeIcon, Stethoscope, GraduationCap, Scale, TreePine, DollarSign, Wrench } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import ElectionReflectionBanner from "@/components/ElectionReflectionBanner";
+import BillC39Banner from "@/components/BillC39Banner";
+import { NAV_LINKS } from "@/components/SiteHeader";
 
 // ─── Asset URLs ──────────────────────────────────────────────────────────────
 const PORTRAIT_PHOTO = "/006A7069a.webp";
@@ -37,17 +38,6 @@ function useReveal() {
 }
 
 // ─── Nav ──────────────────────────────────────────────────────────────────────
-const NAV_LINKS = [
-  { label: copy("Home"), href: "/" },
-  { label: copy("About"), href: "/about" },
-  { label: copy("Election 2025"), href: "/election-2025" },
-  { label: copy("BC Election 2026"), href: "/after-the-election" },
-  { label: copy("Renewal"), href: "/renewal-report" },
-  { label: copy("Issues"), href: "/issues" },
-  { label: copy("Resources for Help"), href: "/resources-for-help" },
-  { label: copy("Get Involved"), href: "/get-involved" },
-];
-
 function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -60,7 +50,7 @@ function Nav() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled ? "bg-cream/95 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
     >
@@ -89,7 +79,7 @@ function Nav() {
               <a
                 key={l.href}
                 href={localizedHref(l.href)}
-                className="nav-link px-3 py-2 text-sm font-medium rounded transition-colors text-charcoal hover:text-orange"
+                className="nav-link whitespace-nowrap px-2.5 py-2 text-sm font-medium rounded transition-colors text-charcoal hover:text-orange"
               >
                 {l.label}
               </a>
@@ -121,7 +111,7 @@ function Nav() {
 
      {/* Mobile drawer */}
 {open && (
-  <div className={`bg-cream/98 border-t border-border ${isTagalog ? "min-[1600px]:hidden" : "min-[1440px]:hidden"}`}>
+  <div className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-cream/98 border-t border-border ${isTagalog ? "min-[1600px]:hidden" : "min-[1440px]:hidden"}`}>
     <div className="container py-4">
       {NAV_LINKS.map((l) => (
         <a
@@ -223,9 +213,7 @@ export default function Home() {
     <div className="min-h-screen bg-cream">
       <Nav />
 
-      <div className="pt-16">
-        <ElectionReflectionBanner />
-      </div>
+      <BillC39Banner />
 
     <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}

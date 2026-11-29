@@ -1,3 +1,4 @@
+import billCopy from "./bill-c-39-copy.json";
 import frenchCopy from "./french-copy.json";
 import punjabiCopy from "./punjabi-copy.json";
 import chineseCopy from "./chinese-copy.json";
@@ -34,8 +35,10 @@ const translations: Readonly<Record<string, string>> = {
   tl: tagalogCopy,
 }[language.tag];
 
+const billTranslations: Partial<Record<string, Record<string, string>>> = billCopy;
+
 export function copy(english: string): string {
-  return translations[english] ?? english;
+  return translations[english] ?? billTranslations[language.tag]?.[english] ?? english;
 }
 
 export function localizedHref(href: string): string;

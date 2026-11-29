@@ -14,6 +14,7 @@ import Issues from "./pages/Issues";
 import GetInvolved from "./pages/GetInvolved";
 import IssueDetail from "./pages/IssueDetail";
 import AfterElection from "./pages/AfterElection";
+import BillC39 from "./pages/BillC39";
 import ResourcesForHelp from "./pages/ResourcesForHelp";
 import SkipLink from "./components/SkipLink";
 
@@ -31,6 +32,7 @@ function SiteRoutes() {
       <Route path={"/issues"} component={Issues} />
       <Route path={"/get-involved"} component={GetInvolved} />
       <Route path={"/after-the-election"} component={AfterElection} />
+      <Route path={"/bill-c-39"} component={BillC39} />
       <Route path={"/resources-for-help"} component={ResourcesForHelp} />
       <Route path={"/issues/:slug"} component={IssueDetail} />
       <Route path={"/404"} component={NotFound} />

@@ -1,0 +1,163 @@
+import SiteHeader from "@/components/SiteHeader";
+import { copy, language } from "@/lib/locale";
+
+const parliament = "https://www.parl.ca/legisinfo/en/bill/45-1/c-39";
+const billText = "https://www.parl.ca/documentviewer/en/45-1/bill/C-39/first-reading";
+const committee = "https://www.ourcommons.ca/DocumentViewer/en/45-1/CC39/report-1";
+const ubcic = "https://www.ubcic.bc.ca/re_bill_c39_building_canada_strong_acts_impact";
+const westCoast = "https://www.wcel.org/blog/scrap-bill-c-39-protect-canadas-environmental-laws";
+const labourCongress = "https://canadianlabour.ca/canadas-unions-united-against-new-restrictions-on-the-right-to-strike/";
+const actionDay = "https://www.leahgazan.ca/nationwide_solidarity_actions_to_stop_c_39_december_8_2026";
+const linkStyle = "font-semibold underline decoration-2 underline-offset-4 hover:text-[#903904]";
+
+const campaigns = [
+  {
+    name: "Canadian Union of Public Employees",
+    description: "Use CUPE’s letter tool to oppose limits on the right to strike and defend free collective bargaining.",
+    link: "Use CUPE’s letter tool",
+    url: "https://www.billc39.ca/",
+  },
+  {
+    name: "West Coast Environmental Law",
+    description: "Join the Vancouver-based organization’s campaign to protect environmental laws. Its action page lets you write to your MP and senators.",
+    link: "Join the West Coast Environmental Law campaign",
+    url: westCoast,
+  },
+  {
+    name: "Legal Advocates for Nature’s Defence (LAND)",
+    description: "Support the campaign alongside Here We Stand, Okiniwak and Friends of the Attawapiskat River to protect lands and waters and uphold Indigenous consent.",
+    link: "Use the campaign’s MP letter tool",
+    url: "https://naturesdefence.ca/2026/10/19/tell-your-mp-to-stop-bill-c-39/",
+  },
+  {
+    name: "350 Canada",
+    description: "Follow the Stop C-39 campaign and share its resources with your union or community group. 350 Canada and Stand.earth helped organize November’s day of action, including rallies in Metro Vancouver.",
+    link: "Follow 350 Canada’s Stop C-39 campaign",
+    url: "https://350.org/canada/c39/",
+  },
+];
+
+export default function BillC39() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-cream text-charcoal">
+        {language.tag !== "en-CA" && (
+          <p className="container py-4 text-base">
+            {copy("The full Bill C-39 article and campaign links are presented below in English.")}
+          </p>
+        )}
+
+        <article lang="en-CA" aria-labelledby="bill-heading">
+          <header className="bg-[#273f35] text-white">
+            <div className="container grid items-end gap-9 py-14 md:py-20 lg:grid-cols-[3fr_2fr]">
+              <div>
+                <h1 id="bill-heading" className="font-serif text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+                  Stop Bill C-39
+                </h1>
+                <p className="mt-5 max-w-2xl text-xl leading-relaxed text-white/95">
+                  Defend the right to strike, protect rigorous environmental assessments and respect First Nations’ authority over decisions affecting their lands and waters.
+                </p>
+                <a href="#take-action" className="mt-7 inline-flex rounded-lg bg-[#ffdbab] px-5 py-3 font-bold text-[#273f35] no-underline hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                  Take action against Bill C-39
+                </a>
+              </div>
+              <div className="rounded-xl border border-white/30 bg-white/5 p-5 sm:p-6">
+                <p className="font-semibold">House of Commons report stage</p>
+                <p className="mt-2 leading-relaxed text-white/90">
+                  As of <time dateTime="2026-11-29">November 29, 2026</time>, the federal Building Canada Strong Act is at report stage. The committee reported it with amendments on November 25, and MPs debated it on November 27.
+                </p>
+                <a className="mt-3 inline-block font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={parliament}>
+                  Track Bill C-39 in Parliament
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <section className="container py-12 md:py-16" aria-labelledby="implications">
+            <div className="max-w-3xl">
+              <h2 id="implications" className="font-serif text-3xl font-bold md:text-4xl">What Bill C-39 would change</h2>
+              <p className="mt-4 text-lg leading-relaxed">
+                I’m calling on MPs to vote against Bill C-39. Canada can build the infrastructure we need while protecting the rights of the people who build it, the lands and waters it affects and the authority of First Nations to make decisions about their territories.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+              <section className="rounded-xl border border-charcoal/15 bg-white p-6">
+                <h3 className="font-serif text-2xl font-bold">The right to strike</h3>
+                <p className="mt-3 leading-relaxed">
+                  Clause 334 would rewrite section 107 of the <em>Canada Labour Code</em>. After considering a special mediator’s report, the federal minister could direct the Canada Industrial Relations Board to order a return to work, extend a collective agreement or impose a binding way to settle a dispute if the minister believes an ongoing lawful strike or lockout harms or could harm the national interest.
+                </p>
+                <p className="mt-3 leading-relaxed">
+                  The committee added accountability measures and kept the intervention power. For unions in federally regulated workplaces, the prospect of a minister ending a lawful strike can weaken bargaining leverage before workers even walk a picket line.
+                </p>
+                <a className={`mt-4 inline-block ${linkStyle}`} href={labourCongress}>Read the Canadian Labour Congress response</a>
+              </section>
+
+              <section className="rounded-xl border border-charcoal/15 bg-white p-6">
+                <h3 className="font-serif text-2xl font-bold">Environmental review</h3>
+                <p className="mt-3 leading-relaxed">
+                  The bill would set a one-year timetable for certain federal decisions after the proponent provides the required studies, allow some permits to be issued alongside the assessment decision and let Cabinet designate regions of national interest. After a regional assessment, some types of projects could qualify for streamlined approvals under common conditions.
+                </p>
+                <p className="mt-3 leading-relaxed">
+                  Regional studies can identify cumulative harms. Site-specific evidence still matters when a pipeline route crosses salmon habitat or a project threatens a drinking-water source. Shorter timelines and reliance on regional approvals can leave less room for field studies, independent scrutiny and public input before decisions are made.
+                </p>
+                <a className={`mt-4 inline-block ${linkStyle}`} href={westCoast}>Read West Coast Environmental Law’s analysis</a>
+              </section>
+
+              <section className="rounded-xl border border-charcoal/15 bg-white p-6">
+                <h3 className="font-serif text-2xl font-bold">First Nations’ title and rights</h3>
+                <p className="mt-3 leading-relaxed">
+                  The bill would coordinate federal consultations through a Crown consultation hub. Section 35 rights and the Crown’s duty to consult remain. My concern is that accelerated timelines can give affected Nations less time to review evidence, consult their communities, exercise their own decision-making authority and seek changes before approvals.
+                </p>
+                <p className="mt-3 leading-relaxed">
+                  In British Columbia, that runs against the spirit of the provincial <em>Declaration on the Rights of Indigenous Peoples Act</em> (DRIPA). The federal <em>United Nations Declaration on the Rights of Indigenous Peoples Act</em> requires Canada to work in consultation and cooperation with Indigenous Peoples to align federal laws with the UN Declaration. Project decisions should honour its standard of free, prior and informed consent.
+                </p>
+                <a className={`mt-4 inline-block ${linkStyle}`} href={ubcic}>Read the Union of BC Indian Chiefs’ letter</a>
+              </section>
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-base" aria-label="Legislation and committee sources">
+              <li><a className={linkStyle} href={billText}>Bill as introduced</a></li>
+              <li><a className={linkStyle} href={committee}>Committee amendments</a></li>
+              <li><a className={linkStyle} href="https://declaration.gov.bc.ca/alignment-of-laws/alignment-of-laws-section-3-2025-2026/">BC’s Declaration Act</a></li>
+              <li><a className={linkStyle} href="https://laws-lois.justice.gc.ca/eng/acts/U-2.2/">Federal UN Declaration Act</a></li>
+            </ul>
+          </section>
+
+          <section id="take-action" className="scroll-mt-20 border-t border-charcoal/15 bg-[#f8f1e7]" aria-labelledby="action-heading">
+            <div className="container py-12 md:py-16">
+              <h2 id="action-heading" className="font-serif text-3xl font-bold md:text-4xl">Get involved</h2>
+              <div className="mt-6 grid gap-5 md:grid-cols-2">
+                <section className="rounded-xl bg-[#273f35] p-6 text-white">
+                  <h3 className="font-serif text-2xl font-bold">Join the December 8 National Day of Action</h3>
+                  <p className="mt-3 leading-relaxed text-white/95">
+                    Okiniwak, Here We Stand, Nepeneḵ and the Algonquin Youth Collective called for a national day of action on December 8, 2026. Check the organizer listings for local solidarity actions and sign-up details.
+                  </p>
+                  <a className="mt-4 inline-block font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={actionDay}>Find a December 8 solidarity action</a>
+                </section>
+                <section className="rounded-xl border border-charcoal/15 bg-white p-6">
+                  <h3 className="font-serif text-2xl font-bold">Ask your MP to vote against Bill C-39</h3>
+                  <p className="mt-3 leading-relaxed">
+                    Call or write to your MP. Tell them where you live and why the right to strike, thorough project-by-project review and meaningful consultation and cooperation with First Nations matter to you. Ask how they plan to vote and request a written reply.
+                  </p>
+                  <a className={`mt-4 inline-block ${linkStyle}`} href="https://www.ourcommons.ca/members/en">Find your MP by postal code</a>
+                </section>
+              </div>
+
+              <h3 className="mt-9 font-serif text-2xl font-bold">Support the groups organizing</h3>
+              <ul className="mt-4 grid gap-4 md:grid-cols-2">
+                {campaigns.map(({ name, description, link, url }) => (
+                  <li className="rounded-xl border border-charcoal/15 bg-white p-5 sm:p-6" key={name}>
+                    <h4 className="font-serif text-xl font-bold">{name}</h4>
+                    <p className="mt-2 leading-relaxed">{description}</p>
+                    <a className={`mt-3 inline-block ${linkStyle}`} href={url}>{link}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </article>
+      </main>
+    </>
+  );
+}

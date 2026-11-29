@@ -2,11 +2,12 @@ import { copy, isTagalog, localizedHref } from "@/lib/locale";
 import { useState } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
-const NAV_LINKS = [
+export const NAV_LINKS = [
   { label: copy("Home"), href: "/" },
   { label: copy("About"), href: "/about" },
   { label: copy("Election 2025"), href: "/election-2025" },
   { label: copy("BC Election 2026"), href: "/after-the-election" },
+  { label: copy("Bill C-39"), href: "/bill-c-39" },
   { label: copy("Renewal"), href: "/renewal-report" },
   { label: copy("Issues"), href: "/issues" },
   { label: copy("Resources for Help"), href: "/resources-for-help" },
@@ -34,7 +35,7 @@ export default function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <nav className={`hidden items-center gap-1 ${isTagalog ? "min-[1600px]:flex" : "min-[1440px]:flex"}`}>
             {NAV_LINKS.map((l) => (
-              <a key={l.href} href={localizedHref(l.href)} className="nav-link px-3 py-2 text-sm font-medium rounded text-charcoal hover:text-orange">
+              <a key={l.href} href={localizedHref(l.href)} className="nav-link whitespace-nowrap px-2.5 py-2 text-sm font-medium rounded text-charcoal hover:text-orange">
                 {l.label}
               </a>
             ))}
@@ -48,7 +49,7 @@ export default function SiteHeader() {
       </div>
 
       {open && (
-        <div className={`bg-cream border-t border-border ${isTagalog ? "min-[1600px]:hidden" : "min-[1440px]:hidden"}`}>
+        <div className={`max-h-[calc(100dvh-4rem)] overflow-y-auto bg-cream border-t border-border ${isTagalog ? "min-[1600px]:hidden" : "min-[1440px]:hidden"}`}>
           <div className="container py-4">
             {NAV_LINKS.map((l) => (
               <a key={l.href} href={localizedHref(l.href)} onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-charcoal border-b border-border">
