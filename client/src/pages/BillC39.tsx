@@ -2,7 +2,9 @@ import SiteHeader from "@/components/SiteHeader";
 import { copy, language } from "@/lib/locale";
 
 const parliament = "https://www.parl.ca/legisinfo/en/bill/45-1/c-39";
-const billText = "https://www.parl.ca/documentviewer/en/45-1/bill/C-39/first-reading";
+const billText = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-39/second-reading";
+const timeAllocation = "https://www.ourcommons.ca/Members/en/votes/45/1/210";
+const senatePreStudy = "https://sencanada.ca/en/committees/cscf/noticeofmeeting/710426/45-1";
 const committee = "https://www.ourcommons.ca/DocumentViewer/en/45-1/CC39/report-1";
 const ubcic = "https://www.ubcic.bc.ca/re_bill_c39_building_canada_strong_acts_impact";
 const westCoast = "https://www.wcel.org/blog/scrap-bill-c-39-protect-canadas-environmental-laws";
@@ -28,6 +30,12 @@ const campaigns = [
     description: "Support the campaign alongside Here We Stand, Okiniwak and Friends of the Attawapiskat River to protect lands and waters and uphold Indigenous consent.",
     link: "Use the campaign’s MP letter tool",
     url: "https://naturesdefence.ca/2026/10/19/tell-your-mp-to-stop-bill-c-39/",
+  },
+  {
+    name: "David Suzuki Foundation",
+    description: "Join the foundation’s campaign to defend strong environmental laws and meaningful public participation in major project decisions.",
+    link: "Take action with the David Suzuki Foundation",
+    url: "https://davidsuzuki.org/action/stop-bill-c-39-from-building-canada-wrong/",
   },
   {
     name: "350 Canada",
@@ -63,9 +71,9 @@ export default function BillC39() {
                 </a>
               </div>
               <div className="rounded-xl border border-white/30 bg-white/5 p-5 sm:p-6">
-                <p className="font-semibold">House of Commons report stage</p>
+                <p className="font-semibold">At third reading in the House of Commons</p>
                 <p className="mt-2 leading-relaxed text-white/90">
-                  As of <time dateTime="2026-11-29">November 29, 2026</time>, the federal Building Canada Strong Act is at report stage. The committee reported it with amendments on November 25, and MPs debated it on November 27.
+                  Updated <time dateTime="2026-12-02">December 2, 2026</time>. MPs approved the federal Building Canada Strong Act at report stage by <strong>167 votes to 149</strong> on December 1. The next decision is the final Commons vote.
                 </p>
                 <a className="mt-3 inline-block font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={parliament}>
                   Track Bill C-39 in Parliament
@@ -73,6 +81,23 @@ export default function BillC39() {
               </div>
             </div>
           </header>
+
+          <section className="border-b border-charcoal/15 bg-[#f8f1e7]" aria-labelledby="timeline-heading">
+            <div className="container py-10 md:py-12">
+              <h2 id="timeline-heading" className="font-serif text-3xl font-bold md:text-4xl">Bill C-39 timeline</h2>
+              <ol className="mt-5 max-w-4xl space-y-3 text-lg leading-relaxed">
+                <li><strong>September 21</strong> — The government introduced the bill in the House of Commons.</li>
+                <li><strong>October 8</strong> — MPs passed it at second reading, 296–26, and sent it to a legislative committee.</li>
+                <li><strong>November 25</strong> — The <a className={linkStyle} href={committee}>Commons committee reported the bill with amendments</a>.</li>
+                <li><strong>November 30</strong> — MPs <a className={linkStyle} href={timeAllocation}>capped third-reading debate at five hours</a>. A <a className={linkStyle} href={senatePreStudy}>Senate committee continued its advance study</a> of the bill.</li>
+                <li><strong>December 1</strong> — MPs approved the amended bill at report stage, 167–149, sending it to third reading.</li>
+                <li><strong>December 2</strong> — Third-reading debate was on the Commons agenda. The date of the final Commons vote had yet to be confirmed.</li>
+              </ol>
+              <p className="mt-5 max-w-4xl text-lg leading-relaxed">
+                If the Commons passes the bill, it goes to the Senate for formal consideration. Both chambers must agree on the same text before royal assent.
+              </p>
+            </div>
+          </section>
 
           <section className="container py-12 md:py-16" aria-labelledby="implications">
             <div className="max-w-3xl">
@@ -89,7 +114,7 @@ export default function BillC39() {
                   Clause 334 would rewrite section 107 of the <em>Canada Labour Code</em>. After considering a special mediator’s report, the federal minister could direct the Canada Industrial Relations Board to order a return to work, extend a collective agreement or impose a binding way to settle a dispute if the minister believes an ongoing lawful strike or lockout harms or could harm the national interest.
                 </p>
                 <p className="mt-3 leading-relaxed">
-                  The committee added accountability measures and kept the intervention power. For unions in federally regulated workplaces, the prospect of a minister ending a lawful strike can weaken bargaining leverage before workers even walk a picket line.
+                  The amended bill adds parliamentary review after an intervention and keeps the minister’s intervention power. For unions in federally regulated workplaces, the prospect of a minister ending a lawful strike can weaken bargaining leverage before workers even walk a picket line.
                 </p>
                 <a className={`mt-4 inline-block ${linkStyle}`} href={labourCongress}>Read the Canadian Labour Congress response</a>
               </section>
@@ -117,7 +142,7 @@ export default function BillC39() {
               </section>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-base" aria-label="Legislation and committee sources">
-              <li><a className={linkStyle} href={billText}>Bill as introduced</a></li>
+              <li><a className={linkStyle} href={billText}>Bill text as amended by committee</a></li>
               <li><a className={linkStyle} href={committee}>Committee amendments</a></li>
               <li><a className={linkStyle} href="https://declaration.gov.bc.ca/alignment-of-laws/alignment-of-laws-section-3-2025-2026/">BC’s Declaration Act</a></li>
               <li><a className={linkStyle} href="https://laws-lois.justice.gc.ca/eng/acts/U-2.2/">Federal UN Declaration Act</a></li>
@@ -131,14 +156,14 @@ export default function BillC39() {
                 <section className="rounded-xl bg-[#273f35] p-6 text-white">
                   <h3 className="font-serif text-2xl font-bold">Join the December 8 National Day of Action</h3>
                   <p className="mt-3 leading-relaxed text-white/95">
-                    Okiniwak, Here We Stand, Nepeneḵ and the Algonquin Youth Collective called for a national day of action on December 8, 2026. Check the organizer listings for local solidarity actions and sign-up details.
+                    Okiniwak, Here We Stand, Nepeneḵ and the Algonquin Youth Collective called for a national day of action on December 8, 2026. The public listings include Ottawa and Winnipeg. As of December 2, the listings had no Vancouver event. Check for new locations and sign-up details.
                   </p>
                   <a className="mt-4 inline-block font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={actionDay}>Find a December 8 solidarity action</a>
                 </section>
                 <section className="rounded-xl border border-charcoal/15 bg-white p-6">
                   <h3 className="font-serif text-2xl font-bold">Ask your MP to vote against Bill C-39</h3>
                   <p className="mt-3 leading-relaxed">
-                    Call or write to your MP. Tell them where you live and why the right to strike, thorough project-by-project review and meaningful consultation and cooperation with First Nations matter to you. Ask how they plan to vote and request a written reply.
+                    Call or write to your MP before the final Commons vote. Tell them where you live and why the right to strike, thorough project-by-project review and meaningful consultation and cooperation with First Nations matter to you. Ask how they plan to vote at third reading and request a written reply.
                   </p>
                   <a className={`mt-4 inline-block ${linkStyle}`} href="https://www.ourcommons.ca/members/en">Find your MP by postal code</a>
                 </section>
