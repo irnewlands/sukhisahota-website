@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { Mail, Linkedin, Instagram, Facebook, ChevronDown, ArrowRight, Users, Globe, Heart, Shield, Leaf, HandHeart, Chrome as HomeIcon, Stethoscope, GraduationCap, Scale, TreePine, DollarSign, Wrench } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import BillC39Banner from "@/components/BillC39Banner";
 import { NAV_LINKS } from "@/components/SiteHeader";
 
@@ -206,6 +207,48 @@ function QuoteBlock({ text, light = false }: { text: string; light?: boolean }) 
 }
 
 // ─── Main Component ───────────────────────────────────────────────────
+const protestNoticeKey = "protest-DgftuRRvW8y";
+
+function ProtestNotice() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Vancouver" }).format(new Date()) > "2026-12-10") return;
+    try {
+      if (sessionStorage.getItem(protestNoticeKey)) return;
+    } catch { /* Storage may be unavailable in private browsing. */ }
+    setOpen(true);
+  }, []);
+
+  function changeOpen(next: boolean) {
+    setOpen(next);
+    if (!next) {
+      try { sessionStorage.setItem(protestNoticeKey, "dismissed"); } catch { /* Dismiss for this view. */ }
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={changeOpen}>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
+        <DialogHeader>
+          <DialogTitle className="pr-6 font-serif text-3xl">{copy("Hands Off SOGI")}</DialogTitle>
+          <DialogDescription className="text-base text-charcoal">
+            {copy("This Human Rights Day, join RECESS to stand up for queer and trans kids and support sexual orientation and gender identity inclusion in schools.")}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="border-l-4 border-pink-500 pl-4">
+          <p className="font-bold">{copy("Thursday, December 10 at 5:30 p.m.")}</p>
+          <p>{copy("Vancouver Public Library Plaza")}</p>
+        </div>
+        <p>{copy("Queer community members and allies are welcome. Wear pink and bring a friend.")}</p>
+        <a className="font-semibold underline underline-offset-4" href="https://www.instagram.com/p/DgftuRRvW8y/">
+          {copy("View the protest post on Instagram")}
+        </a>
+        <a className="underline underline-offset-4" href="https://handsoffsogi.netlify.app/">{copy("Sign the Hands Off SOGI pledge")}</a>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function Home() {
   useReveal();
 
@@ -214,6 +257,7 @@ export default function Home() {
       <Nav />
 
       <BillC39Banner />
+      <ProtestNotice />
 
     <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}
