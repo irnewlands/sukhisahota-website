@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { Mail, Linkedin, Instagram, Facebook, ChevronDown, ArrowRight, Users, Globe, Heart, Shield, Leaf, HandHeart, Chrome as HomeIcon, Stethoscope, GraduationCap, Scale, TreePine, DollarSign, Wrench } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import BillC39Banner from "@/components/BillC39Banner";
 import { NAV_LINKS } from "@/components/SiteHeader";
 
@@ -206,6 +207,42 @@ function QuoteBlock({ text, light = false }: { text: string; light?: boolean }) 
 }
 
 // ─── Main Component ───────────────────────────────────────────────────
+const protestNoticeKey = "protest-DgftuRRvW8y";
+
+function ProtestNotice() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (Date.now() >= Date.parse("2026-12-11T00:00:00-08:00")) return;
+    try {
+      if (sessionStorage.getItem(protestNoticeKey)) return;
+    } catch { /* Storage may be unavailable in private browsing. */ }
+    setOpen(true);
+  }, []);
+
+  function changeOpen(next: boolean) {
+    setOpen(next);
+    if (!next) {
+      try { sessionStorage.setItem(protestNoticeKey, "dismissed"); } catch { /* Dismiss for this view. */ }
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={changeOpen}>
+      <DialogContent className="bg-cream text-charcoal">
+        <DialogHeader>
+          <DialogTitle className="pr-6 font-serif text-3xl">{copy("Join Thursday’s protest")}</DialogTitle>
+          <DialogDescription className="text-base text-charcoal">
+            {copy("Queer community members and allies are welcome. Come with a friend, or share the organizers’ post to help others find the protest.")}
+          </DialogDescription>
+        </DialogHeader>
+        <a className="font-semibold underline underline-offset-4" href="https://www.instagram.com/p/DgftuRRvW8y/">
+          {copy("View the protest post on Instagram")}
+        </a>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function Home() {
   useReveal();
 
@@ -214,6 +251,7 @@ export default function Home() {
       <Nav />
 
       <BillC39Banner />
+      <ProtestNotice />
 
     <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}
