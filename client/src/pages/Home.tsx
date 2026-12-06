@@ -11,6 +11,8 @@ import { Mail, Linkedin, Instagram, Facebook, ChevronDown, ArrowRight, Users, Gl
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import BillC39Poster from "@/components/BillC39Poster";
+import { formatCopy } from "@/lib/formatCopy";
 import BillC39Banner from "@/components/BillC39Banner";
 import { NAV_LINKS } from "@/components/SiteHeader";
 
@@ -207,27 +209,71 @@ function QuoteBlock({ text, light = false }: { text: string; light?: boolean }) 
 }
 
 // ─── Main Component ───────────────────────────────────────────────────
-const protestNoticeKey = "protest-DgftuRRvW8y";
+const protestNotices = [
+  { id: "bill-c-39", key: "protest-bill-c-39-vancouver-2026-12-08", lastDay: "2026-12-08" },
+  { id: "sogi", key: "protest-DgftuRRvW8y", lastDay: "2026-12-10" },
+] as const;
+
+type ProtestNoticeId = (typeof protestNotices)[number]["id"];
+
+function markNoticeSeen(id: ProtestNoticeId) {
+  const notice = protestNotices.find((item) => item.id === id);
+  if (!notice) return;
+  try { sessionStorage.setItem(notice.key, "dismissed"); } catch { /* Dismiss for this view. */ }
+}
 
 function ProtestNotice() {
-  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState<ProtestNoticeId | null>(null);
+  const [showSogiLink, setShowSogiLink] = useState(false);
   useEffect(() => {
-    if (new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Vancouver" }).format(new Date()) > "2026-12-10") return;
-    try {
-      if (sessionStorage.getItem(protestNoticeKey)) return;
-    } catch { /* Storage may be unavailable in private browsing. */ }
-    setOpen(true);
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Whitehorse" }).format(new Date());
+    const activeNotices = protestNotices.filter((notice) => today <= notice.lastDay);
+    setShowSogiLink(activeNotices.some((notice) => notice.id === "sogi"));
+    setCurrent(activeNotices.find((notice) => {
+      try { return !sessionStorage.getItem(notice.key); } catch { return true; }
+    })?.id ?? null);
   }, []);
 
   function changeOpen(next: boolean) {
-    setOpen(next);
-    if (!next) {
-      try { sessionStorage.setItem(protestNoticeKey, "dismissed"); } catch { /* Dismiss for this view. */ }
+    if (!next && current) {
+      markNoticeSeen(current);
+      setCurrent(null);
     }
   }
 
+  if (current === "bill-c-39") {
+    return (
+      <Dialog open onOpenChange={changeOpen}>
+        <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
+          <DialogHeader>
+            <DialogTitle className="pr-6 font-serif text-3xl">{copy("Stop Bill C-39")}</DialogTitle>
+            <DialogDescription className="text-base text-charcoal">
+              {formatCopy(copy("Meet at <1>noon local time on Tuesday, December 8</1> outside the Vancouver Art Gallery on the south side, along Robson Street."), [<time dateTime="2026-12-08T12:00" className="font-bold" />])}
+            </DialogDescription>
+          </DialogHeader>
+          <BillC39Poster className="mx-auto h-auto max-h-[48dvh] w-auto max-w-full rounded-md object-contain" />
+          <a className="font-semibold underline underline-offset-4" href={localizedHref("/bill-c-39#vancouver-rally")}>
+            {copy("See the Vancouver rally details")}
+          </a>
+          {showSogiLink && (
+            <button
+              type="button"
+              className="w-fit text-left underline underline-offset-4"
+              onClick={() => {
+                markNoticeSeen("bill-c-39");
+                setCurrent("sogi");
+              }}
+            >
+              {copy("Hands Off SOGI")}
+            </button>
+          )}
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
   return (
-    <Dialog open={open} onOpenChange={changeOpen}>
+    <Dialog open={current === "sogi"} onOpenChange={changeOpen}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
         <DialogHeader>
           <DialogTitle className="pr-6 font-serif text-3xl">{copy("Hands Off SOGI")}</DialogTitle>

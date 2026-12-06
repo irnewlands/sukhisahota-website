@@ -1,4 +1,5 @@
 import { formatCopy } from "@/lib/formatCopy";
+import BillC39Poster from "@/components/BillC39Poster";
 import SiteHeader from "@/components/SiteHeader";
 import { copy, language } from "@/lib/locale";
 
@@ -138,13 +139,14 @@ export default function BillC39() {
           <section id="take-action" className="scroll-mt-20 border-t border-charcoal/15 bg-[#f8f1e7]" aria-labelledby="action-heading">
             <div className="container py-12 md:py-16">
               <h2 id="action-heading" className="font-serif text-3xl font-bold md:text-4xl">{copy("Get involved")}</h2>
-              <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-6 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
                 <section className="rounded-xl bg-[#273f35] p-6 text-white">
                   <h3 className="font-serif text-2xl font-bold">{copy("Join the December 8 National Day of Action")}</h3>
                   <div id="vancouver-rally" className="mt-4 rounded-lg border border-white/35 p-4">
                     <h4 className="text-lg font-bold">{copy("Vancouver rally")}</h4>
                     <p className="mt-2 leading-relaxed text-white/95">{formatCopy(copy("Meet at <1>noon local time on Tuesday, December 8</1> outside the Vancouver Art Gallery on the south side, along Robson Street."), [<time dateTime="2026-12-08T12:00" className="font-bold" />])}</p>
                     <a className="mt-3 inline-block font-bold text-[#ffdbab] underline underline-offset-4 hover:text-white" href={vancouverRally}>{copy("See the Vancouver rally details")}</a>
+                    <BillC39Poster className="mt-4 h-auto w-full rounded-md" />
                   </div>
                   <p className="mt-4 leading-relaxed text-white/95">{formatCopy(copy("The Ottawa march starts at <1>noon ET on December 8</1> at the Human Rights Monument. Other B.C. events are listed in Delta, Kelowna, Nelson, Victoria and Bella Coola."), [<strong />])}</p>
                   <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
