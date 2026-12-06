@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const origin = "https://www.sukhisahota.ca";
-const billCopy = new URL("../client/src/lib/bill-c-39-copy.json", import.meta.url);
+const campaignCopy = new URL("../client/src/lib/campaign-copy.json", import.meta.url);
 const frenchCopy = new URL("../client/src/lib/french-copy.json", import.meta.url);
 const punjabiCopy = new URL("../client/src/lib/punjabi-copy.json", import.meta.url);
 const chineseCopy = new URL("../client/src/lib/chinese-copy.json", import.meta.url);
@@ -104,7 +104,7 @@ export function localizedPages(outputDir) {
     async closeBundle() {
       const template = await readFile(join(outputDir, "index.html"), "utf8");
       const [french, punjabi, chinese, tagalog, bill] = await Promise.all(
-        [frenchCopy, punjabiCopy, chineseCopy, tagalogCopy, billCopy].map(async (path) => JSON.parse(await readFile(path, "utf8"))),
+        [frenchCopy, punjabiCopy, chineseCopy, tagalogCopy, campaignCopy].map(async (path) => JSON.parse(await readFile(path, "utf8"))),
       );
       const sitemap = [];
       for (const [route, [english, explicitFrench]] of Object.entries(pages)) {
