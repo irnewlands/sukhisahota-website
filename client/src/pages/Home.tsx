@@ -212,7 +212,7 @@ const protestNoticeKey = "protest-DgftuRRvW8y";
 function ProtestNotice() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    if (Date.now() >= Date.parse("2026-12-11T00:00:00-08:00")) return;
+    if (new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Vancouver" }).format(new Date()) > "2026-12-10") return;
     try {
       if (sessionStorage.getItem(protestNoticeKey)) return;
     } catch { /* Storage may be unavailable in private browsing. */ }
@@ -228,16 +228,22 @@ function ProtestNotice() {
 
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
-      <DialogContent className="bg-cream text-charcoal">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
         <DialogHeader>
-          <DialogTitle className="pr-6 font-serif text-3xl">{copy("Join Thursday’s protest")}</DialogTitle>
+          <DialogTitle className="pr-6 font-serif text-3xl">{copy("Hands Off SOGI")}</DialogTitle>
           <DialogDescription className="text-base text-charcoal">
-            {copy("Queer community members and allies are welcome. Come with a friend, or share the organizers’ post to help others find the protest.")}
+            {copy("This Human Rights Day, join RECESS to stand up for queer and trans kids and support sexual orientation and gender identity inclusion in schools.")}
           </DialogDescription>
         </DialogHeader>
+        <div className="border-l-4 border-pink-500 pl-4">
+          <p className="font-bold">{copy("Thursday, December 10 at 5:30 p.m.")}</p>
+          <p>{copy("Vancouver Public Library Plaza")}</p>
+        </div>
+        <p>{copy("Queer community members and allies are welcome. Wear pink and bring a friend.")}</p>
         <a className="font-semibold underline underline-offset-4" href="https://www.instagram.com/p/DgftuRRvW8y/">
           {copy("View the protest post on Instagram")}
         </a>
+        <a className="underline underline-offset-4" href="https://handsoffsogi.netlify.app/">{copy("Sign the Hands Off SOGI pledge")}</a>
       </DialogContent>
     </Dialog>
   );
