@@ -16,7 +16,8 @@ const committee = "https://www.ourcommons.ca/DocumentViewer/en/45-1/CC39/report-
 const ubcic = "https://www.ubcic.bc.ca/re_bill_c39_building_canada_strong_acts_impact";
 const westCoast = "https://www.wcel.org/blog/scrap-bill-c-39-protect-canadas-environmental-laws";
 const labourCongress = "https://canadianlabour.ca/canadas-unions-united-against-new-restrictions-on-the-right-to-strike/";
-const actionDay = "https://www.leahgazan.ca/nationwide_solidarity_actions_to_stop_c_39_december_8_2026";
+const actionDay = "https://nationaldayofaction.ca/events";
+const vancouverRally = "https://nationaldayofaction.ca/events/vancouver-bc";
 const actionAnnouncement = "https://naturesdefence.ca/2026/12/01/indigenous-youth-declare-december-8th-national-day-of-action-against-bill-c-39/";
 const labourRally = "https://workerstogether.ca/events/rally/";
 const linkStyle = "font-semibold underline decoration-2 underline-offset-4 hover:text-[#903904]";
@@ -66,7 +67,10 @@ export default function BillC39() {
               <div>
                 <h1 id="bill-heading" className="font-serif text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">{copy("Stop Bill C-39")}</h1>
                 <p className="mt-5 max-w-2xl text-xl leading-relaxed text-white/95">{copy("Defend the right to strike, protect rigorous environmental assessments and respect First Nations’ authority over decisions affecting their lands and waters.")}</p>
-                <a href="#take-action" className="mt-7 inline-flex rounded-lg bg-[#ffdbab] px-5 py-3 font-bold text-[#273f35] no-underline hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{copy("Take action against Bill C-39")}</a>
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <a href="#take-action" className="inline-flex rounded-lg bg-[#ffdbab] px-5 py-3 font-bold text-[#273f35] no-underline hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{copy("Take action against Bill C-39")}</a>
+                  <a href="#vancouver-rally" className="font-bold underline underline-offset-4 hover:text-[#ffdbab]">{copy("See the Vancouver rally details")}</a>
+                </div>
               </div>
               <div className="rounded-xl border border-white/30 bg-white/5 p-5 sm:p-6">
                 <p className="font-semibold">{copy("At second reading in the Senate")}</p>
@@ -137,7 +141,12 @@ export default function BillC39() {
               <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                 <section className="rounded-xl bg-[#273f35] p-6 text-white">
                   <h3 className="font-serif text-2xl font-bold">{copy("Join the December 8 National Day of Action")}</h3>
-                  <p className="mt-3 leading-relaxed text-white/95">{formatCopy(copy("Okiniwak, Here We Stand, Nepeneḵ and the Algonquin Youth Collective are organizing a march starting at <1>noon ET on December 8</1> at the Human Rights Monument in Ottawa. The December 8 listings now include four B.C. events in <2>Kelowna, Nelson, Victoria and Bella Coola</2>. The listings showed no Vancouver event as of December 4."), [<strong />, <strong />])}</p>
+                  <div id="vancouver-rally" className="mt-4 rounded-lg border border-white/35 p-4">
+                    <h4 className="text-lg font-bold">{copy("Vancouver rally")}</h4>
+                    <p className="mt-2 leading-relaxed text-white/95">{formatCopy(copy("Meet at <1>noon local time on Tuesday, December 8</1> outside the Vancouver Art Gallery on the south side, along Robson Street."), [<time dateTime="2026-12-08T12:00" className="font-bold" />])}</p>
+                    <a className="mt-3 inline-block font-bold text-[#ffdbab] underline underline-offset-4 hover:text-white" href={vancouverRally}>{copy("See the Vancouver rally details")}</a>
+                  </div>
+                  <p className="mt-4 leading-relaxed text-white/95">{formatCopy(copy("The Ottawa march starts at <1>noon ET on December 8</1> at the Human Rights Monument. Other B.C. events are listed in Delta, Kelowna, Nelson, Victoria and Bella Coola."), [<strong />])}</p>
                   <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
                     <a className="font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={actionDay}>{copy("Find a solidarity action")}</a>
                     <a className="font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={actionAnnouncement}>{copy("Read the organizers’ invitation")}</a>
