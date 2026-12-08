@@ -209,25 +209,26 @@ function QuoteBlock({ text, light = false }: { text: string; light?: boolean }) 
 }
 
 // ─── Main Component ───────────────────────────────────────────────────
-const protestNotices = [
+const homeNotices = [
+  { id: "transit", key: "transit-shutdown-2026-12-07", lastDay: "2026-12-07" },
   { id: "bill-c-39", key: "protest-bill-c-39-vancouver-2026-12-08", lastDay: "2026-12-08" },
   { id: "sogi", key: "protest-DgftuRRvW8y", lastDay: "2026-12-10" },
 ] as const;
 
-type ProtestNoticeId = (typeof protestNotices)[number]["id"];
+type HomeNoticeId = (typeof homeNotices)[number]["id"];
 
-function markNoticeSeen(id: ProtestNoticeId) {
-  const notice = protestNotices.find((item) => item.id === id);
+function markNoticeSeen(id: HomeNoticeId) {
+  const notice = homeNotices.find((item) => item.id === id);
   if (!notice) return;
   try { sessionStorage.setItem(notice.key, "dismissed"); } catch { /* Dismiss for this view. */ }
 }
 
-function ProtestNotice() {
-  const [current, setCurrent] = useState<ProtestNoticeId | null>(null);
+function HomeNotice() {
+  const [current, setCurrent] = useState<HomeNoticeId | null>(null);
   const [showSogiLink, setShowSogiLink] = useState(false);
   useEffect(() => {
     const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Whitehorse" }).format(new Date());
-    const activeNotices = protestNotices.filter((notice) => today <= notice.lastDay);
+    const activeNotices = homeNotices.filter((notice) => today <= notice.lastDay);
     setShowSogiLink(activeNotices.some((notice) => notice.id === "sogi"));
     setCurrent(activeNotices.find((notice) => {
       try { return !sessionStorage.getItem(notice.key); } catch { return true; }
@@ -239,6 +240,30 @@ function ProtestNotice() {
       markNoticeSeen(current);
       setCurrent(null);
     }
+  }
+
+  if (current === "transit") {
+    return (
+      <Dialog open onOpenChange={changeOpen}>
+        <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
+          <DialogHeader className="text-left">
+            <DialogTitle className="pr-6 font-serif text-3xl">{copy("Metro Vancouver transit disruption")}</DialogTitle>
+            <DialogDescription className="text-base leading-relaxed text-charcoal">
+              {copy("On December 7, TransLink suspended the Expo, Millennium and Canada lines, SeaBus and West Coast Express at the request of Transit Police.")}
+            </DialogDescription>
+          </DialogHeader>
+          <p className="leading-relaxed">{copy("Check your route before you leave. If your service is still suspended, look for a bus route and allow extra travel time.")}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="https://www.translink.ca/alerts" className="rounded-md bg-charcoal px-4 py-3 font-semibold text-white hover:underline">
+              {copy("Check TransLink alerts")}
+            </a>
+            <a href="https://www.translink.ca/trip-planner" className="py-2 font-semibold underline underline-offset-4">
+              {copy("Plan a trip")}
+            </a>
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
   }
 
   if (current === "bill-c-39") {
@@ -303,7 +328,7 @@ export default function Home() {
       <Nav />
 
       <BillC39Banner />
-      <ProtestNotice />
+      <HomeNotice />
 
     <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}
