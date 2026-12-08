@@ -210,7 +210,7 @@ function QuoteBlock({ text, light = false }: { text: string; light?: boolean }) 
 
 // ─── Main Component ───────────────────────────────────────────────────
 const homeNotices = [
-  { id: "transit", key: "transit-shutdown-2026-12-07", lastDay: "2026-12-07" },
+  { id: "transit", key: "transit-reopening-2026-12-07-1717", lastDay: "2026-12-07" },
   { id: "bill-c-39", key: "protest-bill-c-39-vancouver-2026-12-08", lastDay: "2026-12-08" },
   { id: "sogi", key: "protest-DgftuRRvW8y", lastDay: "2026-12-10" },
 ] as const;
@@ -247,12 +247,12 @@ function HomeNotice() {
       <Dialog open onOpenChange={changeOpen}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
           <DialogHeader className="text-left">
-            <DialogTitle className="pr-6 font-serif text-3xl">{copy("Metro Vancouver transit disruption")}</DialogTitle>
+            <DialogTitle className="pr-6 font-serif text-3xl">{copy("SkyTrain service is resuming")}</DialogTitle>
             <DialogDescription className="text-base leading-relaxed text-charcoal">
-              {copy("On December 7, TransLink suspended the Expo, Millennium and Canada lines, SeaBus and West Coast Express at the request of Transit Police.")}
+              {copy("At 5:17 p.m. on December 7, a transit operations update said service was starting to resume on the Expo, Millennium and Canada lines as the police incident cleared.")}
             </DialogDescription>
           </DialogHeader>
-          <p className="leading-relaxed">{copy("Check your route before you leave. If your service is still suspended, look for a bus route and allow extra travel time.")}</p>
+          <p className="leading-relaxed">{copy("Allow extra travel time. Check TransLink alerts for your station and for the latest SeaBus and West Coast Express departures.")}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <a href="https://www.translink.ca/alerts" className="rounded-md bg-charcoal px-4 py-3 font-semibold text-white hover:underline">
               {copy("Check TransLink alerts")}
