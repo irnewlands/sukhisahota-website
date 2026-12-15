@@ -1,5 +1,4 @@
 import { formatCopy } from "@/lib/formatCopy";
-import BillC39Poster from "@/components/BillC39Poster";
 import SiteHeader from "@/components/SiteHeader";
 import { copy, language } from "@/lib/locale";
 
@@ -7,9 +6,10 @@ const parliament = "https://www.parl.ca/legisinfo/en/bill/45-1/c-39";
 const billText = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-39/third-reading";
 const commonsVote = "https://www.ourcommons.ca/Members/en/votes/45/1/239";
 const senateFirstReading = "https://sencanada.ca/en/content/sen/chamber/451/journals/110jr_2026-12-03-e";
-const senateOrderPaper = "https://sencanada.ca/en/content/sen/chamber/451/orderpaper/111op_2026-12-08-e";
+const senateTimetable = "https://sencanada.ca/en/content/sen/chamber/451/journals/111jr_2026-12-08-e";
 const senatePreStudyUpdate = "https://sencanada.ca/en/newsroom/cscf-special-senate-committee-on-the-building-canada-strong-act-nears-completion-of-bill-pre-study/";
-const nextSenateMeeting = "https://sencanada.ca/en/Committees/CSCF/NoticeOfMeeting/713013/45-1";
+const senateSecondReading = "https://sencanada.ca/en/content/sen/chamber/451/journals/113jr_2026-12-10-e";
+const committeeAgenda = "https://sencanada.ca/en/committees/cscf/noticeofmeeting/714575/45-1";
 const thirdReadingDebate = "https://www.ourcommons.ca/DocumentViewer/en/45-1/house/sitting-177/hansard";
 const timeAllocation = "https://www.ourcommons.ca/Members/en/votes/45/1/210";
 const senatePreStudy = "https://sencanada.ca/en/committees/cscf/noticeofmeeting/710426/45-1";
@@ -17,10 +17,6 @@ const committee = "https://www.ourcommons.ca/DocumentViewer/en/45-1/CC39/report-
 const ubcic = "https://www.ubcic.bc.ca/re_bill_c39_building_canada_strong_acts_impact";
 const westCoast = "https://www.wcel.org/blog/scrap-bill-c-39-protect-canadas-environmental-laws";
 const labourCongress = "https://canadianlabour.ca/canadas-unions-united-against-new-restrictions-on-the-right-to-strike/";
-const actionDay = "https://nationaldayofaction.ca/events";
-const vancouverRally = "https://nationaldayofaction.ca/events/vancouver-bc";
-const actionAnnouncement = "https://naturesdefence.ca/2026/12/01/indigenous-youth-declare-december-8th-national-day-of-action-against-bill-c-39/";
-const labourRally = "https://workerstogether.ca/events/rally/";
 const linkStyle = "font-semibold underline decoration-2 underline-offset-4 hover:text-[#903904]";
 
 const campaigns = [
@@ -50,7 +46,7 @@ const campaigns = [
   },
   {
     name: copy("350 Canada"),
-    description: copy("Follow the Stop C-39 campaign and share its resources with your union or community group. 350 Canada and Stand.earth helped organize November’s day of action, including rallies in Metro Vancouver."),
+    description: copy("Follow the Stop C-39 campaign and share its resources with your union or community group."),
     link: copy("Follow 350 Canada’s Stop C-39 campaign"),
     url: "https://350.org/canada/c39/",
   },
@@ -70,12 +66,11 @@ export default function BillC39() {
                 <p className="mt-5 max-w-2xl text-xl leading-relaxed text-white/95">{copy("Defend the right to strike, protect rigorous environmental assessments and respect First Nations’ authority over decisions affecting their lands and waters.")}</p>
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <a href="#take-action" className="inline-flex rounded-lg bg-[#ffdbab] px-5 py-3 font-bold text-[#273f35] no-underline hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{copy("Take action against Bill C-39")}</a>
-                  <a href="#vancouver-rally" className="font-bold underline underline-offset-4 hover:text-[#ffdbab]">{copy("See the Vancouver rally details")}</a>
                 </div>
               </div>
               <div className="rounded-xl border border-white/30 bg-white/5 p-5 sm:p-6">
-                <p className="font-semibold">{copy("At second reading in the Senate")}</p>
-                <p className="mt-2 leading-relaxed text-white/90">{formatCopy(copy("Updated <1>December 4, 2026</1>. The Commons passed Bill C-39 <2>169–153</2> on December 3. The Senate gave it first reading the same day and has listed it for second reading on December 8."), [<time dateTime="2026-12-04" />, <strong />])}</p>
+                <p className="font-semibold">{copy("Senate committee review")}</p>
+                <p className="mt-2 leading-relaxed text-white/90">{formatCopy(copy("Updated <1>December 15, 2026</1>. The Senate passed Bill C-39 at second reading on December 10 and sent it to a special committee."), [<time dateTime="2026-12-15" />])}</p>
                 <a className="mt-3 inline-block font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={parliament}>{copy("Track Bill C-39 in Parliament")}</a>
               </div>
             </div>
@@ -93,10 +88,10 @@ export default function BillC39() {
                 <li>{formatCopy(copy("<1>December 2</1> — MPs <2>debated Bill C-39 at third reading</2>. MP Tamara Jansen moved to delay third reading by six months. The Speaker deferred the recorded vote on that motion to December 3 after Question Period."), [<strong />, <a className={linkStyle} href={thirdReadingDebate} />])}</li>
                 <li>{formatCopy(copy("<1>December 3</1> — MPs <2>rejected the motion to delay third reading</2> and <3>passed the bill 169–153</3>. The Senate <4>gave it first reading</4> the same day."), [<strong />, <a className={linkStyle} href="https://www.ourcommons.ca/Members/en/votes/45/1/238" />, <a className={linkStyle} href={commonsVote} />, <a className={linkStyle} href={senateFirstReading} />])}</li>
                 <li>{formatCopy(copy("<1>December 4</1> — The special Senate committee said its <2>pre-study was nearing completion</2> after hearing from 105 witnesses and receiving more than 145 briefs."), [<strong />, <a className={linkStyle} href={senatePreStudyUpdate} />])}</li>
-                <li>{formatCopy(copy("<1>December 7, scheduled</1> — The <2>special Senate committee meets at noon ET</2> to continue its pre-study."), [<strong />, <a className={linkStyle} href={nextSenateMeeting} />])}</li>
-                <li>{formatCopy(copy("<1>December 8, scheduled</1> — The <2>Senate Order Paper lists Bill C-39 for second reading</2>."), [<strong />, <a className={linkStyle} href={senateOrderPaper} />])}</li>
+                <li>{formatCopy(copy("<1>December 10</1> — Senators <2>approved the bill at second reading</2> by 55 votes to 16, with two abstentions, and referred it to a special committee."), [<strong />, <a className={linkStyle} href={senateSecondReading} />])}</li>
+                <li>{formatCopy(copy("<1>December 14</1> — The special committee’s <2>meeting agenda</2> listed a clause-by-clause review of Bill C-39."), [<strong />, <a className={linkStyle} href={committeeAgenda} />])}</li>
               </ol>
-              <p className="mt-5 max-w-4xl text-lg leading-relaxed">{copy("A motion on the Senate’s Notice Paper proposes December 11 and December 18 deadlines for Senate second and third reading, respectively. Those deadlines depend on the Senate adopting the motion. The Senate can amend or reject the bill. If senators amend it, the Commons must consider their changes. Both chambers must agree on the same text before royal assent.")}</p>
+              <p className="mt-5 max-w-4xl text-lg leading-relaxed">{formatCopy(copy("Under the <1>Senate’s December 8 order</1>, if the committee has not reported by 2:30 p.m. ET on December 16, the bill will be treated as reported without amendments. If the Senate has not finished third reading at 4 p.m. ET on December 18, the Speaker must put the remaining questions to a vote."), [<a className={linkStyle} href={senateTimetable} />])}</p>
             </div>
           </section>
 
@@ -139,32 +134,11 @@ export default function BillC39() {
           <section id="take-action" className="scroll-mt-20 border-t border-charcoal/15 bg-[#f8f1e7]" aria-labelledby="action-heading">
             <div className="container py-12 md:py-16">
               <h2 id="action-heading" className="font-serif text-3xl font-bold md:text-4xl">{copy("Get involved")}</h2>
-              <div className="mt-6 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
-                <section className="rounded-xl bg-[#273f35] p-6 text-white">
-                  <h3 className="font-serif text-2xl font-bold">{copy("Join the December 8 National Day of Action")}</h3>
-                  <div id="vancouver-rally" className="mt-4 rounded-lg border border-white/35 p-4">
-                    <h4 className="text-lg font-bold">{copy("Vancouver rally")}</h4>
-                    <p className="mt-2 leading-relaxed text-white/95">{formatCopy(copy("Meet at <1>noon local time on Tuesday, December 8</1> outside the Vancouver Art Gallery on the south side, along Robson Street."), [<time dateTime="2026-12-08T12:00" className="font-bold" />])}</p>
-                    <a className="mt-3 inline-block font-bold text-[#ffdbab] underline underline-offset-4 hover:text-white" href={vancouverRally}>{copy("See the Vancouver rally details")}</a>
-                    <BillC39Poster className="mt-4 h-auto w-full rounded-md" />
-                  </div>
-                  <p className="mt-4 leading-relaxed text-white/95">{formatCopy(copy("The Ottawa march starts at <1>noon ET on December 8</1> at the Human Rights Monument. Other B.C. events are listed in Delta, Kelowna, Nelson, Victoria and Bella Coola."), [<strong />])}</p>
-                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-                    <a className="font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={actionDay}>{copy("Find a solidarity action")}</a>
-                    <a className="font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={actionAnnouncement}>{copy("Read the organizers’ invitation")}</a>
-                  </div>
-                </section>
-                <section className="rounded-xl border border-charcoal/15 bg-white p-6">
-                  <h3 className="font-serif text-2xl font-bold">{copy("December 9 Rally for the Right to Strike")}</h3>
-                  <p className="mt-3 leading-relaxed">{formatCopy(copy("Workers Together is hosting a rally from <1>12:30 to 1:15 p.m. ET</1> at Centretown United Church, 507 Bank Street, Ottawa."), [<strong />])}</p>
-                  <a className={`mt-4 inline-block ${linkStyle}`} href={labourRally}>{copy("Register for the December 9 rally")}</a>
-                </section>
-                <section className="rounded-xl border border-charcoal/15 bg-white p-6">
-                  <h3 className="font-serif text-2xl font-bold">{copy("Ask senators to oppose Bill C-39")}</h3>
-                  <p className="mt-3 leading-relaxed">{copy("Call or write to senators who represent your province. Tell them where you live and why the right to strike, thorough project-by-project review and meaningful consultation and cooperation with First Nations matter to you. Ask them to oppose the bill and request a written reply.")}</p>
-                  <a className={`mt-4 inline-block ${linkStyle}`} href="https://sencanada.ca/en/senators/">{copy("Find senators by province")}</a>
-                </section>
-              </div>
+              <section className="mt-6 max-w-3xl rounded-xl border border-charcoal/15 bg-white p-6">
+                <h3 className="font-serif text-2xl font-bold">{copy("Ask senators to oppose Bill C-39")}</h3>
+                <p className="mt-3 leading-relaxed">{copy("Call or write to senators who represent your province. Tell them where you live and why the right to strike, thorough project-by-project review and meaningful consultation and cooperation with First Nations matter to you. Ask them to oppose the bill and request a written reply.")}</p>
+                <a className={`mt-4 inline-block ${linkStyle}`} href="https://sencanada.ca/en/senators/">{copy("Find senators by province")}</a>
+              </section>
 
               <h3 className="mt-9 font-serif text-2xl font-bold">{copy("Support the groups organizing")}</h3>
               <ul className="mt-4 grid gap-4 md:grid-cols-2">

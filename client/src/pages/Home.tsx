@@ -10,9 +10,6 @@ import { useEffect, useState } from "react";
 import { Mail, Linkedin, Instagram, Facebook, ChevronDown, ArrowRight, Users, Globe, Heart, Shield, Leaf, HandHeart, Chrome as HomeIcon, Stethoscope, GraduationCap, Scale, TreePine, DollarSign, Wrench } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import BillC39Poster from "@/components/BillC39Poster";
-import { formatCopy } from "@/lib/formatCopy";
 import BillC39Banner from "@/components/BillC39Banner";
 import { NAV_LINKS } from "@/components/SiteHeader";
 
@@ -209,117 +206,6 @@ function QuoteBlock({ text, light = false }: { text: string; light?: boolean }) 
 }
 
 // ─── Main Component ───────────────────────────────────────────────────
-const homeNotices = [
-  { id: "transit", key: "transit-reopening-2026-12-07-1717", lastDay: "2026-12-07" },
-  { id: "bill-c-39", key: "protest-bill-c-39-vancouver-2026-12-08", lastDay: "2026-12-08" },
-  { id: "sogi", key: "protest-DgftuRRvW8y", lastDay: "2026-12-10" },
-] as const;
-
-type HomeNoticeId = (typeof homeNotices)[number]["id"];
-
-function markNoticeSeen(id: HomeNoticeId) {
-  const notice = homeNotices.find((item) => item.id === id);
-  if (!notice) return;
-  try { sessionStorage.setItem(notice.key, "dismissed"); } catch { /* Dismiss for this view. */ }
-}
-
-function HomeNotice() {
-  const [current, setCurrent] = useState<HomeNoticeId | null>(null);
-  const [showSogiLink, setShowSogiLink] = useState(false);
-  useEffect(() => {
-    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Whitehorse" }).format(new Date());
-    const activeNotices = homeNotices.filter((notice) => today <= notice.lastDay);
-    setShowSogiLink(activeNotices.some((notice) => notice.id === "sogi"));
-    setCurrent(activeNotices.find((notice) => {
-      try { return !sessionStorage.getItem(notice.key); } catch { return true; }
-    })?.id ?? null);
-  }, []);
-
-  function changeOpen(next: boolean) {
-    if (!next && current) {
-      markNoticeSeen(current);
-      setCurrent(null);
-    }
-  }
-
-  if (current === "transit") {
-    return (
-      <Dialog open onOpenChange={changeOpen}>
-        <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
-          <DialogHeader className="text-left">
-            <DialogTitle className="pr-6 font-serif text-3xl">{copy("SkyTrain service is resuming")}</DialogTitle>
-            <DialogDescription className="text-base leading-relaxed text-charcoal">
-              {copy("At 5:17 p.m. on December 7, a transit operations update said service was starting to resume on the Expo, Millennium and Canada lines as the police incident cleared.")}
-            </DialogDescription>
-          </DialogHeader>
-          <p className="leading-relaxed">{copy("Allow extra travel time. Check TransLink alerts for your station and for the latest SeaBus and West Coast Express departures.")}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a href="https://www.translink.ca/alerts" className="rounded-md bg-charcoal px-4 py-3 font-semibold text-white hover:underline">
-              {copy("Check TransLink alerts")}
-            </a>
-            <a href="https://www.translink.ca/trip-planner" className="py-2 font-semibold underline underline-offset-4">
-              {copy("Plan a trip")}
-            </a>
-          </div>
-        </DialogContent>
-      </Dialog>
-    );
-  }
-
-  if (current === "bill-c-39") {
-    return (
-      <Dialog open onOpenChange={changeOpen}>
-        <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
-          <DialogHeader>
-            <DialogTitle className="pr-6 font-serif text-3xl">{copy("Stop Bill C-39")}</DialogTitle>
-            <DialogDescription className="text-base text-charcoal">
-              {formatCopy(copy("Meet at <1>noon local time on Tuesday, December 8</1> outside the Vancouver Art Gallery on the south side, along Robson Street."), [<time dateTime="2026-12-08T12:00" className="font-bold" />])}
-            </DialogDescription>
-          </DialogHeader>
-          <BillC39Poster className="mx-auto h-auto max-h-[48dvh] w-auto max-w-full rounded-md object-contain" />
-          <a className="font-semibold underline underline-offset-4" href={localizedHref("/bill-c-39#vancouver-rally")}>
-            {copy("See the Vancouver rally details")}
-          </a>
-          {showSogiLink && (
-            <button
-              type="button"
-              className="w-fit text-left underline underline-offset-4"
-              onClick={() => {
-                markNoticeSeen("bill-c-39");
-                setCurrent("sogi");
-              }}
-            >
-              {copy("Hands Off SOGI")}
-            </button>
-          )}
-        </DialogContent>
-      </Dialog>
-    );
-  }
-
-  return (
-    <Dialog open={current === "sogi"} onOpenChange={changeOpen}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto bg-cream text-charcoal">
-        <DialogHeader>
-          <DialogTitle className="pr-6 font-serif text-3xl">{copy("Hands Off SOGI")}</DialogTitle>
-          <DialogDescription className="text-base text-charcoal">
-            {copy("This Human Rights Day, join RECESS to stand up for queer and trans kids and support sexual orientation and gender identity inclusion in schools.")}
-          </DialogDescription>
-        </DialogHeader>
-        <div className="border-l-4 border-pink-500 pl-4">
-          <p className="font-bold">{copy("Thursday, December 10 at 5:30 p.m.")}</p>
-          <p>{copy("Vancouver Public Library Plaza")}</p>
-        </div>
-        <p>{copy("Queer community members and allies are welcome. Wear pink and bring a friend.")}</p>
-        <a className="font-semibold underline underline-offset-4" href="https://www.instagram.com/p/DgftuRRvW8y/">
-          {copy("View the protest post on Instagram")}
-        </a>
-        <a className="underline underline-offset-4" href="https://handsoffsogi.netlify.app/">{copy("Sign the Hands Off SOGI pledge")}</a>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 export default function Home() {
   useReveal();
 
@@ -328,7 +214,6 @@ export default function Home() {
       <Nav />
 
       <BillC39Banner />
-      <HomeNotice />
 
     <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}
