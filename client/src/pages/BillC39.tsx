@@ -6,7 +6,6 @@ const parliament = "https://www.parl.ca/legisinfo/en/bill/45-1/c-39";
 const billText = "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-39/third-reading";
 const commonsVote = "https://www.ourcommons.ca/Members/en/votes/45/1/239";
 const senateFirstReading = "https://sencanada.ca/en/content/sen/chamber/451/journals/110jr_2026-12-03-e";
-const senateTimetable = "https://sencanada.ca/en/content/sen/chamber/451/journals/111jr_2026-12-08-e";
 const senatePreStudyUpdate = "https://sencanada.ca/en/newsroom/cscf-special-senate-committee-on-the-building-canada-strong-act-nears-completion-of-bill-pre-study/";
 const senateSecondReading = "https://sencanada.ca/en/content/sen/chamber/451/journals/113jr_2026-12-10-e";
 const committeeAgenda = "https://sencanada.ca/en/committees/cscf/noticeofmeeting/714575/45-1";
@@ -22,32 +21,22 @@ const linkStyle = "font-semibold underline decoration-2 underline-offset-4 hover
 const campaigns = [
   {
     name: copy("Canadian Union of Public Employees"),
-    description: copy("Use CUPE’s letter tool to oppose limits on the right to strike and defend free collective bargaining."),
-    link: copy("Use CUPE’s letter tool"),
     url: "https://www.billc39.ca/",
   },
   {
     name: copy("West Coast Environmental Law"),
-    description: copy("Join the Vancouver-based organization’s campaign to protect environmental laws. Its action page lets you write to your MP and senators."),
-    link: copy("Join the West Coast Environmental Law campaign"),
     url: westCoast,
   },
   {
     name: copy("Legal Advocates for Nature’s Defence (LAND)"),
-    description: copy("Support the campaign alongside Here We Stand, Okiniwak and Friends of the Attawapiskat River to protect lands and waters and uphold Indigenous consent."),
-    link: copy("Use the campaign’s MP letter tool"),
     url: "https://naturesdefence.ca/2026/10/19/tell-your-mp-to-stop-bill-c-39/",
   },
   {
     name: copy("David Suzuki Foundation"),
-    description: copy("Join the foundation’s campaign to defend strong environmental laws and meaningful public participation in major project decisions."),
-    link: copy("Take action with the David Suzuki Foundation"),
     url: "https://davidsuzuki.org/action/stop-bill-c-39-from-building-canada-wrong/",
   },
   {
     name: copy("350 Canada"),
-    description: copy("Follow the Stop C-39 campaign and share its resources with your union or community group."),
-    link: copy("Follow 350 Canada’s Stop C-39 campaign"),
     url: "https://350.org/canada/c39/",
   },
 ];
@@ -62,15 +51,15 @@ export default function BillC39() {
           <header className="bg-[#273f35] text-white">
             <div className="container grid items-end gap-9 py-14 md:py-20 lg:grid-cols-[3fr_2fr]">
               <div>
-                <h1 id="bill-heading" className="font-serif text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">{copy("Stop Bill C-39")}</h1>
+                <h1 id="bill-heading" className="font-serif text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">{copy("The Senate passed Bill C-39")}</h1>
                 <p className="mt-5 max-w-2xl text-xl leading-relaxed text-white/95">{copy("Defend the right to strike, protect rigorous environmental assessments and respect First Nations’ authority over decisions affecting their lands and waters.")}</p>
                 <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <a href="#take-action" className="inline-flex rounded-lg bg-[#ffdbab] px-5 py-3 font-bold text-[#273f35] no-underline hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{copy("Take action against Bill C-39")}</a>
+                  <a href="#take-action" className="inline-flex rounded-lg bg-[#ffdbab] px-5 py-3 font-bold text-[#273f35] no-underline hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{copy("Campaign resources")}</a>
                 </div>
               </div>
               <div className="rounded-xl border border-white/30 bg-white/5 p-5 sm:p-6">
-                <p className="font-semibold">{copy("Senate committee review")}</p>
-                <p className="mt-2 leading-relaxed text-white/90">{formatCopy(copy("Updated <1>December 15, 2026</1>. The Senate passed Bill C-39 at second reading on December 10 and sent it to a special committee."), [<time dateTime="2026-12-15" />])}</p>
+                <p className="font-semibold">{copy("Awaiting royal assent")}</p>
+                <p className="mt-2 leading-relaxed text-white/90">{formatCopy(copy("On <1>December 16, 2026</1>, the Senate passed the Commons bill without amendments. The vote was 58 in favour and 21 against, with four abstentions."), [<time dateTime="2026-12-16" />])}</p>
                 <a className="mt-3 inline-block font-bold underline underline-offset-4 hover:text-[#ffdbab]" href={parliament}>{copy("Track Bill C-39 in Parliament")}</a>
               </div>
             </div>
@@ -90,15 +79,15 @@ export default function BillC39() {
                 <li>{formatCopy(copy("<1>December 4</1> — The special Senate committee said its <2>pre-study was nearing completion</2> after hearing from 105 witnesses and receiving more than 145 briefs."), [<strong />, <a className={linkStyle} href={senatePreStudyUpdate} />])}</li>
                 <li>{formatCopy(copy("<1>December 10</1> — Senators <2>approved the bill at second reading</2> by 55 votes to 16, with two abstentions, and referred it to a special committee."), [<strong />, <a className={linkStyle} href={senateSecondReading} />])}</li>
                 <li>{formatCopy(copy("<1>December 14</1> — The special committee’s <2>meeting agenda</2> listed a clause-by-clause review of Bill C-39."), [<strong />, <a className={linkStyle} href={committeeAgenda} />])}</li>
+                <li>{formatCopy(copy("<1>December 15</1> — The Senate committee <2>reported the bill without amendment</2> and included observations."), [<strong />, <a className={linkStyle} href="https://sencanada.ca/en/content/sen/chamber/451/journals/115jr_2026-12-15-e" />])}</li>
+                <li>{formatCopy(copy("<1>December 16</1> — The Senate <2>passed Bill C-39 at third reading</2>."), [<strong />, <a className={linkStyle} href="https://globalnews.ca/news/12195041/bill-c39-passes-senate-awaits-royal-assent/" />])}</li>
               </ol>
-              <p className="mt-5 max-w-4xl text-lg leading-relaxed">{formatCopy(copy("Under the <1>Senate’s December 8 order</1>, if the committee has not reported by 2:30 p.m. ET on December 16, the bill will be treated as reported without amendments. If the Senate has not finished third reading at 4 p.m. ET on December 18, the Speaker must put the remaining questions to a vote."), [<a className={linkStyle} href={senateTimetable} />])}</p>
             </div>
           </section>
 
           <section className="container py-12 md:py-16" aria-labelledby="implications">
             <div className="max-w-3xl">
               <h2 id="implications" className="font-serif text-3xl font-bold md:text-4xl">{copy("What Bill C-39 would change")}</h2>
-              <p className="mt-4 text-lg leading-relaxed">{copy("I’m calling on senators to oppose Bill C-39. Canada can build the infrastructure we need while protecting the rights of the people who build it, the lands and waters it affects and the authority of First Nations to make decisions about their territories.")}</p>
             </div>
 
             <div className="mt-8 grid gap-5 lg:grid-cols-3">
@@ -133,20 +122,12 @@ export default function BillC39() {
 
           <section id="take-action" className="scroll-mt-20 border-t border-charcoal/15 bg-[#f8f1e7]" aria-labelledby="action-heading">
             <div className="container py-12 md:py-16">
-              <h2 id="action-heading" className="font-serif text-3xl font-bold md:text-4xl">{copy("Get involved")}</h2>
-              <section className="mt-6 max-w-3xl rounded-xl border border-charcoal/15 bg-white p-6">
-                <h3 className="font-serif text-2xl font-bold">{copy("Ask senators to oppose Bill C-39")}</h3>
-                <p className="mt-3 leading-relaxed">{copy("Call or write to senators who represent your province. Tell them where you live and why the right to strike, thorough project-by-project review and meaningful consultation and cooperation with First Nations matter to you. Ask them to oppose the bill and request a written reply.")}</p>
-                <a className={`mt-4 inline-block ${linkStyle}`} href="https://sencanada.ca/en/senators/">{copy("Find senators by province")}</a>
-              </section>
+              <h2 id="action-heading" className="font-serif text-3xl font-bold md:text-4xl">{copy("Campaign resources")}</h2>
 
-              <h3 className="mt-9 font-serif text-2xl font-bold">{copy("Support the groups organizing")}</h3>
               <ul className="mt-4 grid gap-4 md:grid-cols-2">
-                {campaigns.map(({ name, description, link, url }) => (
+                {campaigns.map(({ name, url }) => (
                   <li className="rounded-xl border border-charcoal/15 bg-white p-5 sm:p-6" key={name}>
-                    <h4 className="font-serif text-xl font-bold">{name}</h4>
-                    <p className="mt-2 leading-relaxed">{description}</p>
-                    <a className={`mt-3 inline-block ${linkStyle}`} href={url}>{link}</a>
+                    <h3 className="font-serif text-xl font-bold"><a className={linkStyle} href={url}>{name}</a></h3>
                   </li>
                 ))}
               </ul>

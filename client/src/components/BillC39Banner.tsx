@@ -8,10 +8,10 @@ export default function BillC39Banner() {
     >
       <span className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-1 text-center md:justify-between md:text-left">
         <span className="text-base font-semibold leading-snug">
-          {copy("Bill C-39 would weaken the right to strike, environmental review and First Nations consultation.")}
+          {copy("The Senate passed Bill C-39")}
         </span>
         <span className="text-sm font-bold underline underline-offset-4 group-hover:no-underline md:text-base">
-          {copy("See what’s at stake and take action")}
+          {copy("Read the update")}
         </span>
       </span>
     </a>
